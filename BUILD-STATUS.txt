@@ -1,0 +1,7 @@
+Build verification — 2026-12-30
+
+Android arm64 Release: compiled, development-key signed, installed and launched on Pixel 7a.
+Supplied MP3: packaged bytes match the original SHA-256; playback confirmed by the owner.
+Core checks: 34 passed, with reflection-based JSON serialization disabled.
+Optional photos: camera permission, intent visibility and private FileProvider present in merged manifest.
+Remaining: full camera consent/denial/cancel/capture/preview tests and emulator regression tests.

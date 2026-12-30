@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:TipSimulator.ViewModels" x:Class="TipSimulator.Views.StatisticsPage" x:DataType="vm:StatisticsViewModel" Title="Imaginary revenue">
+ <ScrollView><VerticalStackLayout Padding="24" Spacing="24" MaximumWidthRequest="700">
+  <Label Text="The Department of Imaginary Revenue" FontSize="30"/>
+  <Label Text="LOCAL RECORDS. ENTIRELY FAKE MONEY." TextColor="#0866F5" FontSize="11"/>
+  <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+  <Label Text="{Binding Dashboard}" FontSize="18" LineHeight="1.3"/>
+  <Border BackgroundColor="#F0F5FF" StrokeThickness="0" Padding="24"><Label Text="{Binding Hall}" FontSize="21" TextColor="#0758D0" LineHeight="1.3"/></Border>
+ </VerticalStackLayout></ScrollView>
+</ContentPage>

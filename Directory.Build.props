@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup Condition="Exists('D:\CodexBuild\TipSimulator-asda')">
+    <BaseIntermediateOutputPath>D:\CodexBuild\TipSimulator-asda\$(MSBuildProjectName)\camera-obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>D:\CodexBuild\TipSimulator-asda\$(MSBuildProjectName)\bin\</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

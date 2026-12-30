@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+Android/*
+!Android/TipSimulator.apk
+!Android/TipSimulator.apk.sha256
+*.user
+*.keystore
+*.jks
+*.pfx
+*.p12
+.env
+.env.*
+tips.json
+settings.json
+photos/

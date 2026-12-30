@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:TipSimulator.ViewModels" x:Class="TipSimulator.Views.SettingsPage" x:DataType="vm:SettingsViewModel" Title="Settings">
+ <ScrollView><VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="700" IsEnabled="{Binding IsReady}">
+  <Label Text="Make it your terminal." FontSize="28"/>
+  <Label Text="SIMULATED — NO PAYMENT. No banking, cards, or real transactions. Records stay on this device unless you explicitly export them." FontSize="14"/>
+  <Label Text="Default bill · USD (blank for no amount)"/><Entry Text="{Binding Bill}" Keyboard="Numeric" Placeholder="e.g. 40.00"/>
+  <Label Text="Three tip percentages, separated by commas"/><Entry Text="{Binding Percentages}" Placeholder="15, 20, 25"/>
+  <Grid ColumnDefinitions="*,Auto"><Label Text="Haptic feedback" VerticalOptions="Center"/><Switch Grid.Column="1" IsToggled="{Binding Haptics}"/></Grid>
+  <Grid ColumnDefinitions="*,Auto"><Label Text="Sound effects" VerticalOptions="Center"/><Switch Grid.Column="1" IsToggled="{Binding Sound}"/></Grid>
+  <Grid ColumnDefinitions="*,Auto"><Label Text="Record location with tips" VerticalOptions="Center"/><Switch Grid.Column="1" IsToggled="{Binding Location}"/></Grid>
+  <Label Text="Off by default. When enabled and saved, location is requested only as you record a tip. No background tracking. Reverse geocoding may require internet. Permission denial or offline use never blocks a tip." FontSize="13"/>
+  <Button Text="Save settings" Command="{Binding SaveCommand}"/>
+  <Label Text="{Binding Status}" TextColor="#0758D0"/>
+  <Button Text="Export JSON…" Command="{Binding ExportCommand}" BackgroundColor="#F0F5FF" TextColor="#0758D0"/>
+  <Label Text="Exports may contain precise location. You choose where to share them. Opening a map shares that record’s coordinates with the map provider." FontSize="12"/>
+  <Button Text="Clear history…" Command="{Binding ClearCommand}" BackgroundColor="#FFF0F0" TextColor="#A52B2B"/>
+ </VerticalStackLayout></ScrollView>
+</ContentPage>

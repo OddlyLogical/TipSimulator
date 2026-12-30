@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="TipSimulator.Views.TipDetailPage" Title="Simulated tip details">
+ <ScrollView><VerticalStackLayout Padding="24" Spacing="24"><Image x:Name="TipPhoto" IsVisible="False" HeightRequest="320" Aspect="AspectFit" SemanticProperties.Description="Optional photo taken with this tip"/><Label x:Name="Details" FontSize="18" LineHeight="1.3"/><Button x:Name="MapButton" Text="Open coordinates in map…" Clicked="OpenMap"/><Label Text="SIMULATED — NO PAYMENT" FontSize="12"/></VerticalStackLayout></ScrollView>
+</ContentPage>

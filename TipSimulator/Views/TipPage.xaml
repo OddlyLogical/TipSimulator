@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:TipSimulator.ViewModels" x:Class="TipSimulator.Views.TipPage" x:DataType="vm:TipViewModel" NavigationPage.HasNavigationBar="False">
+ <Grid>
+ <ScrollView><Grid Padding="24,16,24,20" RowDefinitions="Auto,Auto" MaximumWidthRequest="900" HorizontalOptions="Fill" VerticalOptions="Start">
+  <VerticalStackLayout Grid.Row="0" VerticalOptions="Start" Spacing="14" Margin="0,0,0,20">
+   <Label Text="Leave a tip?" FontSize="34" HorizontalTextAlignment="Center" Margin="0,0,0,30"/>
+   <VerticalStackLayout Spacing="12" IsEnabled="{Binding IsReady}">
+    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+     <Button Text="{Binding First}" FontSize="26" HeightRequest="124" Clicked="FirstClicked"/>
+     <Button Grid.Column="1" Text="{Binding Second}" FontSize="26" HeightRequest="124" Clicked="SecondClicked"/>
+     <Button Grid.Column="2" Text="{Binding Third}" FontSize="26" HeightRequest="124" Clicked="ThirdClicked"/>
+    </Grid>
+    <Button Text="Custom tip" HeightRequest="64" Clicked="CustomClicked"/>
+    <Button Text="No tip" HeightRequest="52" BackgroundColor="Transparent" TextColor="#0866F5" Clicked="NoTipClicked"/>
+   </VerticalStackLayout>
+   <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0866F5"/>
+  </VerticalStackLayout>
+  <VerticalStackLayout Grid.Row="1" Spacing="14">
+   <Grid x:Name="NavigationControls" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+    <Button Text="History" Clicked="HistoryClicked" BackgroundColor="#F0F5FF" TextColor="#0758D0" FontSize="13"/>
+    <Button Grid.Column="1" Text="Statistics" Clicked="StatisticsClicked" BackgroundColor="#F0F5FF" TextColor="#0758D0" FontSize="13"/>
+    <Button Grid.Column="2" Text="Settings" Clicked="SettingsClicked" BackgroundColor="#F0F5FF" TextColor="#0758D0" FontSize="13"/>
+   </Grid>
+  </VerticalStackLayout>
+ </Grid></ScrollView>
+ <Border IsVisible="{Binding ShowingToast}" BackgroundColor="#222222" StrokeThickness="0" Padding="36,20" HorizontalOptions="Center" VerticalOptions="Center" InputTransparent="True" ZIndex="10">
+  <Border.StrokeShape><RoundRectangle CornerRadius="18"/></Border.StrokeShape>
+  <Label Text="Thanks!" TextColor="White" FontSize="32" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+ </Border>
+ </Grid>
+</ContentPage>

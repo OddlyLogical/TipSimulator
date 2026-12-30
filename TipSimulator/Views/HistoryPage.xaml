@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:TipSimulator.ViewModels" xmlns:m="clr-namespace:TipSimulator.Models;assembly=TipSimulator.Core" x:Class="TipSimulator.Views.HistoryPage" x:DataType="vm:HistoryViewModel" Title="Simulated history">
+ <ContentPage.ToolbarItems><ToolbarItem Text="Clear log" Clicked="ClearLogClicked"/></ContentPage.ToolbarItems>
+ <Grid Padding="20" RowDefinitions="Auto,Auto,*" RowSpacing="10">
+  <VerticalStackLayout Spacing="8">
+   <Label Text="Every very important fake transaction." FontSize="18"/>
+   <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Entry Placeholder="Filter city" Text="{Binding City}"/><Entry Grid.Column="1" Placeholder="Filter state" Text="{Binding State}"/></Grid>
+   <Picker Title="Sort history" SelectedIndex="{Binding Sort}"><Picker.Items><x:String>Newest</x:String><x:String>Oldest</x:String><x:String>Highest tip (dollars first)</x:String></Picker.Items></Picker>
+   <HorizontalStackLayout Spacing="12"><Switch IsToggled="{Binding FilterDate}"/><Label Text="Filter date" VerticalOptions="Center"/><DatePicker Date="{Binding Date}"/></HorizontalStackLayout>
+   <Label Text="{Binding Status}" FontSize="12"/>
+  </VerticalStackLayout>
+  <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+  <CollectionView Grid.Row="2" ItemsSource="{Binding Records}" SelectionMode="Single" SelectionChanged="Selected">
+   <CollectionView.EmptyView><Label Text="No matching tips yet. Your imaginary ledger awaits." Padding="0,24"/></CollectionView.EmptyView>
+   <CollectionView.ItemTemplate><DataTemplate x:DataType="m:TipRecord">
+    <Border Stroke="#DDE5F2" Padding="16" Margin="0,5"><VerticalStackLayout Spacing="5">
+     <Label Text="{Binding Summary}" FontSize="21" TextColor="#0866F5"/>
+     <Label Text="{Binding DateLabel}"/><Label Text="{Binding Place}"/><Label Text="{Binding GpsLabel}" FontSize="11" TextColor="#5B6473"/>
+    </VerticalStackLayout></Border>
+   </DataTemplate></CollectionView.ItemTemplate>
+  </CollectionView>
+ </Grid>
+</ContentPage>
